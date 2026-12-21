@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "./TypewriterText.module.css";
 
 export function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [visibleText, setVisibleText] = useState(text);
+  const [visibleText, setVisibleText] = useState("");
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,10 +36,10 @@ export function TypewriterText({ text, delay = 0 }: { text: string; delay?: numb
   return (
     <span className="relative block text-accent">
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible block">
+      <span aria-hidden="true" className="block motion-safe:invisible">
         {text}
       </span>
-      <span aria-hidden="true" className="absolute inset-0">
+      <span aria-hidden="true" className="absolute inset-0 motion-reduce:hidden">
         {visibleText}
         <span className={styles.cursor} />
       </span>
